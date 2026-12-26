@@ -1,4 +1,6 @@
+import { cx } from "class-variance-authority";
 import { Section } from "./Section";
+import { buttonVariants } from "./ui/buttonVariants";
 import { Input } from "./ui/Input";
 import { Label } from "./ui/Label";
 import { Textarea } from "./ui/Textarea";
@@ -15,49 +17,71 @@ export const Contact = () => {
         <hr className="border-gray-950" />
         <ul className="list-none p-0 text-gray-950">
           <li className="flex gap-2 whitespace-nowrap p-0">
-            <MapPinIcon className="w-5" />
+            <MapPinIcon className="w-5" aria-hidden="true" />
             <span className="font-medium">Dallas, TX</span>
           </li>
           <li className="flex gap-2 whitespace-nowrap p-0">
-            <EnvelopeIcon className="w-5" />
+            <EnvelopeIcon className="w-5" aria-hidden="true" />
             <a href="mailto:bradenfrazer@gmail.com">bradenfrazer@gmail.com</a>
           </li>
           <li className="flex gap-2 whitespace-nowrap p-0">
-            <PhoneIcon className="w-5" />
+            <PhoneIcon className="w-5" aria-hidden="true" />
             <a href="tel:2819097514">281-909-7514</a>
           </li>
         </ul>
       </div>
       <form
-        name="contactform"
+        name="contact-form"
         method="POST"
+        action="/"
         netlify-honeypot="company"
         data-netlify="true"
         className="mt-8 flex w-full flex-col gap-4 md:mt-0"
       >
         <input type="hidden" name="form-name" value="contact-form" />
 
-        <Label>
+        <Label htmlFor="contact-name">
           Name
-          <Input type="text" name="name" required />
+          <Input
+            id="contact-name"
+            type="text"
+            name="name"
+            autoComplete="name"
+            required
+          />
         </Label>
 
-        <Label className="hidden">
+        <Label className="hidden" htmlFor="contact-company" aria-hidden="true">
           Company
-          <Input type="text" name="company" />
+          <Input
+            id="contact-company"
+            type="text"
+            name="company"
+            tabIndex={-1}
+            autoComplete="off"
+          />
         </Label>
 
-        <Label>
+        <Label htmlFor="contact-email">
           Email
-          <Input type="email" name="email" required />
+          <Input
+            id="contact-email"
+            type="email"
+            name="email"
+            autoComplete="email"
+            required
+          />
         </Label>
 
-        <Label>
+        <Label htmlFor="contact-message">
           Message
-          <Textarea name="message" rows={5} />
+          <Textarea id="contact-message" name="message" rows={5} required />
         </Label>
 
-        <button type="submit" className="btn btn-primary self-start">
+        <button
+          type="submit"
+          className={cx(buttonVariants({ variant: "primary" }), "self-start")}
+        >
           Send
         </button>
       </form>

@@ -1,12 +1,9 @@
-import { TextareaHTMLAttributes } from "react";
+import type { TextareaHTMLAttributes } from "react";
+import { cx } from "class-variance-authority";
+import { fieldClasses } from "./fieldClasses";
 
-interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {}
+type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement>;
 
-export const Textarea = (props: TextareaProps) => {
-  return (
-    <textarea
-      {...props}
-      className="focus:border-blue focus:shadow-blue w-full border-4 border-gray-950 bg-white  p-2 shadow focus:outline-none"
-    />
-  );
+export const Textarea = ({ className, ...props }: TextareaProps) => {
+  return <textarea {...props} className={cx(fieldClasses, className)} />;
 };

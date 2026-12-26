@@ -1,18 +1,7 @@
-import { cva, cx, type VariantProps } from "class-variance-authority";
+import { cx, type VariantProps } from "class-variance-authority";
+import { buttonVariants } from "./buttonVariants";
 
-const buttonClasses = cva(["btn"], {
-  variants: {
-    variant: {
-      primary: "btn-primary",
-      secondary: "btn-secondary",
-    },
-  },
-  defaultVariants: {
-    variant: "primary",
-  },
-});
-
-interface ButtonProps extends VariantProps<typeof buttonClasses> {
+interface ButtonProps extends VariantProps<typeof buttonVariants> {
   className?: string;
   href: string;
   openExternal?: boolean;
@@ -23,11 +12,13 @@ export const Button = (props: ButtonProps) => {
   const { className, href, openExternal, children, variant } = props;
   return (
     <a
-      className={cx(buttonClasses({ variant }), className)}
+      className={cx(buttonVariants({ variant }), className)}
       href={href}
-      target={openExternal ? "blank" : undefined}
+      target={openExternal ? "_blank" : undefined}
+      rel={openExternal ? "noopener noreferrer" : undefined}
     >
       {children}
+      {openExternal && <span className="sr-only"> (opens in a new tab)</span>}
     </a>
   );
 };

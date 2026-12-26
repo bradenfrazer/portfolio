@@ -1,10 +1,14 @@
-import React, { LabelHTMLAttributes } from "react";
+import type { LabelHTMLAttributes } from "react";
+import { cx } from "class-variance-authority";
 
-interface LabelProps extends LabelHTMLAttributes<HTMLLabelElement> {}
+type LabelProps = LabelHTMLAttributes<HTMLLabelElement>;
 
-export const Label: React.FC<LabelProps> = ({ children, ...rest }) => {
+export const Label = ({ className, children, ...props }: LabelProps) => {
   return (
-    <label className="text-sm font-bold text-gray-950" {...rest}>
+    <label
+      className={cx("text-sm font-bold text-gray-950", className)}
+      {...props}
+    >
       {children}
     </label>
   );

@@ -1,12 +1,9 @@
-import { InputHTMLAttributes } from "react";
+import type { InputHTMLAttributes } from "react";
+import { cx } from "class-variance-authority";
+import { fieldClasses } from "./fieldClasses";
 
-interface InputProps extends InputHTMLAttributes<HTMLInputElement> {}
+type InputProps = InputHTMLAttributes<HTMLInputElement>;
 
-export const Input = (props: InputProps) => {
-  return (
-    <input
-      {...props}
-      className="focus:border-blue focus:shadow-blue w-full border-4 border-gray-950 bg-white p-2  shadow focus:outline-none"
-    />
-  );
+export const Input = ({ className, ...props }: InputProps) => {
+  return <input {...props} className={cx(fieldClasses, className)} />;
 };
