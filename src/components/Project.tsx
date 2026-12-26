@@ -1,9 +1,11 @@
 import { Badge } from "./ui/Badge";
 import { Button } from "./ui/Button";
 import { Container } from "./ui/Container";
+import { Picture } from "./ui/Picture";
 import GithubLogo from "./../assets/github.svg?react";
 import { ArrowTopRightOnSquareIcon } from "@heroicons/react/20/solid";
 import { AnimateIn } from "./ui/AnimateIn";
+import type { ProjectData } from "../types";
 
 type ProjectProps = {
   project: ProjectData;
@@ -16,9 +18,13 @@ export const Project = (props: ProjectProps) => {
     <AnimateIn>
       <Container className="flex flex-col items-center justify-between gap-x-16 md:flex-row [&>*]:flex-1">
         <div className={layout === "content/image" ? "md:order-2" : ""}>
-          <img
+          <Picture
             src={project.imageUrl}
-            className="rounded-bl-3xl rounded-tr-3xl border-4 border-gray-950 shadow"
+            avifSrc={project.imageAvifUrl}
+            alt={project.imageAlt ?? `${project.title} project preview`}
+            width={800}
+            height={600}
+            className="w-full rounded-bl-3xl rounded-tr-3xl border-4 border-gray-950 shadow"
           />
         </div>
         <div className="flex flex-col items-start">
@@ -43,8 +49,8 @@ export const Project = (props: ProjectProps) => {
                 variant={item.variant}
                 openExternal
               >
-                <span>
-                  {item.label == "GitHub" ? (
+                <span aria-hidden="true">
+                  {item.label === "GitHub" ? (
                     <GithubLogo className="w-4" />
                   ) : (
                     <ArrowTopRightOnSquareIcon className="w-4" />

@@ -1,10 +1,18 @@
 import thesisUxBriefImage from "../assets/projects/thesisuxbrief.png";
+import thesisUxBriefAvif from "../assets/projects/thesisuxbrief.avif";
 import droppsUxBriefImage from "../assets/projects/droppsuxbrief.png";
+import droppsUxBriefAvif from "../assets/projects/droppsuxbrief.avif";
 import wonderImage from "../assets/projects/wonder.png";
+import wonderAvif from "../assets/projects/wonder.avif";
 import nintendleImage from "../assets/projects/nintendle.png";
+import nintendleAvif from "../assets/projects/nintendle.avif";
 import pokedexImage from "../assets/projects/pokedex.jpg";
+import pokedexAvif from "../assets/projects/pokedex.avif";
 import weathrrImage from "../assets/projects/weathrr.png";
+import weathrrAvif from "../assets/projects/weathrr.avif";
 import nationalParksImage from "../assets/projects/nationalparks.png";
+import nationalParksAvif from "../assets/projects/nationalparks.avif";
+import type { ProjectData } from "../types";
 
 export const projects: ProjectData[] = [
   {
@@ -23,6 +31,8 @@ export const projects: ProjectData[] = [
       },
     ],
     imageUrl: thesisUxBriefImage,
+    imageAvifUrl: thesisUxBriefAvif,
+    imageAlt: "Thesis UX brief presentation preview",
     stack: ["React", "Tailwind CSS", "Figma", "Design System", "A/B Tests"],
   },
   {
@@ -41,6 +51,8 @@ export const projects: ProjectData[] = [
       },
     ],
     imageUrl: droppsUxBriefImage,
+    imageAvifUrl: droppsUxBriefAvif,
+    imageAlt: "Dropps UX brief presentation preview",
     stack: ["React", "Tailwind CSS", "Figma", "Design System", "A/B Tests"],
   },
   {
@@ -48,6 +60,8 @@ export const projects: ProjectData[] = [
     description:
       "A colorful, comic-like design system, inspired by Nintendo's hit 2023 video game 'Super Mario Wonder', and tailored to my own personal portfolio and brand. It strives to stand out in a world full of sterile design systems that have basic, modern UI elements with blue accent colors. Wonder injects personality when used, and represents the creativity and personality I embody as a UX Engineer.",
     imageUrl: wonderImage,
+    imageAvifUrl: wonderAvif,
+    imageAlt: "Wonder Design System color palette and components",
     urls: [
       {
         url: "https://www.figma.com/file/m2Wy4Noptp6XkxBIG9ZGGj/Wonder-Design-System?type=design&node-id=182%3A6921&mode=design&t=rCMZUlKCNIHOfs7R-1",
@@ -72,6 +86,8 @@ export const projects: ProjectData[] = [
       },
     ],
     imageUrl: nintendleImage,
+    imageAvifUrl: nintendleAvif,
+    imageAlt: "Nintendle game interface",
     stack: [
       "React",
       "TypeScript",
@@ -96,6 +112,8 @@ export const projects: ProjectData[] = [
       },
     ],
     imageUrl: weathrrImage,
+    imageAvifUrl: weathrrAvif,
+    imageAlt: "Weathrr weather app interface",
     stack: ["React", "TypeScript", "Tailwind CSS", "OpenWeatherMap API"],
   },
   {
@@ -114,6 +132,8 @@ export const projects: ProjectData[] = [
       },
     ],
     imageUrl: pokedexImage,
+    imageAvifUrl: pokedexAvif,
+    imageAlt: "Pokédex app showing a grid of Pokémon cards",
     stack: ["React", "NES.css", "Tailwind CSS", "PokeAPI"],
   },
   {
@@ -127,6 +147,8 @@ export const projects: ProjectData[] = [
       },
     ],
     imageUrl: nationalParksImage,
+    imageAvifUrl: nationalParksAvif,
+    imageAlt: "National Parks app listing U.S. national parks",
     stack: ["Vue", "SCSS", "National Park Service API"],
   },
 ];

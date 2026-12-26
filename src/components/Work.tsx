@@ -2,10 +2,7 @@ import { Section } from "./Section";
 import { projects } from "../data/projects";
 import { Project } from "./Project";
 
-type WorkProps = {};
-
-export const Work = (props: WorkProps) => {
-  const {} = props;
+export const Work = () => {
   return (
     <Section title="Work" className="z-10">
       <div className="flex flex-col gap-8">

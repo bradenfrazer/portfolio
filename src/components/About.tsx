@@ -1,5 +1,7 @@
 import { Section } from "./Section";
 import photo from "../assets/about.jpg";
+import photoAvif from "../assets/about.avif";
+import { Picture } from "./ui/Picture";
 
 export const About = () => {
   return (
@@ -10,9 +12,13 @@ export const About = () => {
       className="z-10 -mb-[var(--skew-padding)] mt-[var(--skew-padding)]"
     >
       <div className="md:order-2">
-        <img
+        <Picture
           className="mx-auto w-48 max-w-xs rounded-full border-4 border-gray-950 shadow md:w-auto"
           src={photo}
+          avifSrc={photoAvif}
+          alt="Braden Frazer smiling outdoors"
+          width={640}
+          height={640}
         />
       </div>
       <div className="pb-[var(--skew-padding)]">
@@ -24,12 +30,22 @@ export const About = () => {
           also practicing empathy from the user perspective to form an
           experience that is fun and not frustrating. Currently, I am working as
           a Design Engineer at{" "}
-          <a href="https://www.onesignal.com/" target="_blank">
+          <a
+            href="https://www.onesignal.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             OneSignal
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
           , working to develop the{" "}
-          <a href="https://onesignal.supernova-docs.io/" target="_blank">
+          <a
+            href="https://onesignal.supernova-docs.io/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             internal Beam design system
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>{" "}
           and help build the UX and UI of our messaging platform used by 2
           million app developers. If you have any questions or interest in my
