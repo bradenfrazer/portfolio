@@ -1,3 +1,4 @@
+import { useState, type FormEvent } from "react";
 import { cx } from "class-variance-authority";
 import { Section } from "./Section";
 import { buttonVariants } from "./ui/buttonVariants";
@@ -6,7 +7,39 @@ import { Label } from "./ui/Label";
 import { Textarea } from "./ui/Textarea";
 import { PhoneIcon, MapPinIcon, EnvelopeIcon } from "@heroicons/react/24/solid";
 
+type SubmitState = "idle" | "submitting" | "success" | "error";
+
 export const Contact = () => {
+  const [submitState, setSubmitState] = useState<SubmitState>("idle");
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const body = new URLSearchParams();
+    new FormData(form).forEach((value, key) => {
+      body.append(key, String(value));
+    });
+
+    setSubmitState("submitting");
+
+    try {
+      const response = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: body.toString(),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Form submission failed with ${response.status}`);
+      }
+
+      form.reset();
+      setSubmitState("success");
+    } catch {
+      setSubmitState("error");
+    }
+  };
+
   return (
     <Section title="Contact" variant="light" className="pt-[12vw] md:pt-[12vw]">
       <div>
@@ -36,6 +69,7 @@ export const Contact = () => {
         action="/"
         netlify-honeypot="company"
         data-netlify="true"
+        onSubmit={handleSubmit}
         className="mt-8 flex w-full flex-col gap-4 md:mt-0"
       >
         <input type="hidden" name="form-name" value="contact-form" />
@@ -80,10 +114,24 @@ export const Contact = () => {
 
         <button
           type="submit"
-          className={cx(buttonVariants({ variant: "primary" }), "self-start")}
+          disabled={submitState === "submitting"}
+          className={cx(
+            buttonVariants({ variant: "primary" }),
+            "self-start disabled:cursor-not-allowed disabled:opacity-60",
+          )}
         >
-          Send
+          {submitState === "submitting" ? "Sending…" : "Send"}
         </button>
+        <p
+          role="status"
+          aria-live="polite"
+          className="min-h-6 m-0 text-sm font-medium text-gray-950"
+        >
+          {submitState === "success" &&
+            "Thanks! Your message has been sent. I'll get back to you soon."}
+          {submitState === "error" &&
+            "Sorry, something went wrong. Please try again or email bradenfrazer@gmail.com."}
+        </p>
       </form>
     </Section>
   );
