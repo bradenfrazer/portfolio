@@ -8,7 +8,7 @@ const sectionClasses = cva(["relative w-full px-5 py-8 md:p-14"], {
       dark: "",
       light: "bg-gray-400 before:bg-gray-400",
       hybrid:
-        "bg-[linear-gradient(110deg,var(--tw-gradient-stops))] from-transparent from-65% to-gray-400 to-65% sm:from-50% sm:to-50%",
+        "bg-linear-[110deg] from-transparent from-65% to-gray-400 to-65% sm:from-50% sm:to-50%",
       mid: "bg-gray-700 before:bg-gray-700",
     },
     slant: {
@@ -55,7 +55,7 @@ export const Section = (props: SectionProps) => {
         )}
       >
         {title && (
-          <h2 id={headingId} className="m-0 text-3xl md:text-4xl lg:text-5xl">
+          <h2 id={headingId} className="m-0! text-3xl md:text-4xl lg:text-5xl">
             {title}
           </h2>
         )}
