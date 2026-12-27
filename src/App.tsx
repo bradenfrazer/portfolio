@@ -1,6 +1,3 @@
-import "@fontsource-variable/quicksand";
-import "@fontsource-variable/overpass";
-
 import { About } from "./components/About";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
