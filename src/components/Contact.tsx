@@ -125,7 +125,7 @@ export const Contact = () => {
         <p
           role="status"
           aria-live="polite"
-          className="m-0 min-h-6 text-sm font-medium text-gray-950"
+          className="m-0! text-sm font-medium text-gray-950"
         >
           {submitState === "success" &&
             "Thanks! Your message has been sent. I'll get back to you soon."}
