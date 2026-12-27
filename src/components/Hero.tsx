@@ -1,12 +1,17 @@
 import headshot from "../assets/hero.png";
-import headshotAvif from "../assets/hero.avif";
+import headshot420Avif from "../assets/hero-420.avif";
+import headshot840Avif from "../assets/hero-840.avif";
+import headshot420Webp from "../assets/hero-420.webp";
+import headshot840Webp from "../assets/hero-840.webp";
 import { Section } from "./Section";
 import { Button } from "./ui/Button";
 import { Picture } from "./ui/Picture";
 
 const heroImageProps = {
   src: headshot,
-  avifSrc: headshotAvif,
+  avifSrcSet: `${headshot420Avif} 420w, ${headshot840Avif} 840w`,
+  webpSrcSet: `${headshot420Webp} 420w, ${headshot840Webp} 840w`,
+  sizes: "(min-width: 768px) 512px, (min-width: 640px) 320px, 50vw",
   width: 840,
   height: 1024,
   loading: "eager" as const,

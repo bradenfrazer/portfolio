@@ -19,11 +19,8 @@ export const Project = (props: ProjectProps) => {
       <Container className="flex flex-col items-center justify-between gap-x-16 md:flex-row [&>*]:flex-1">
         <div className={layout === "content/image" ? "md:order-2" : ""}>
           <Picture
-            src={project.imageUrl}
-            avifSrc={project.imageAvifUrl}
-            alt={project.imageAlt ?? `${project.title} project preview`}
-            width={800}
-            height={600}
+            {...project.image}
+            alt={project.imageAlt}
             className="w-full rounded-bl-3xl rounded-tr-3xl border-4 border-gray-950 shadow"
           />
         </div>

@@ -1,6 +1,9 @@
 import { Section } from "./Section";
 import photo from "../assets/about.jpg";
-import photoAvif from "../assets/about.avif";
+import photo360Avif from "../assets/about-360.avif";
+import photo640Avif from "../assets/about-640.avif";
+import photo360Webp from "../assets/about-360.webp";
+import photo640Webp from "../assets/about-640.webp";
 import { Picture } from "./ui/Picture";
 
 export const About = () => {
@@ -15,7 +18,9 @@ export const About = () => {
         <Picture
           className="mx-auto w-48 max-w-xs rounded-full border-4 border-gray-950 shadow md:w-auto"
           src={photo}
-          avifSrc={photoAvif}
+          avifSrcSet={`${photo360Avif} 360w, ${photo640Avif} 640w`}
+          webpSrcSet={`${photo360Webp} 360w, ${photo640Webp} 640w`}
+          sizes="(min-width: 768px) 320px, 192px"
           alt="Braden Frazer smiling outdoors"
           width={640}
           height={640}

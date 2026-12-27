@@ -6,16 +6,20 @@ type PictureProps = Omit<
   "src" | "srcSet" | "fetchPriority"
 > & {
   src: string;
-  avifSrc?: string;
+  avifSrcSet?: string;
+  webpSrcSet?: string;
   alt: string;
+  sizes?: string;
   fetchPriority?: "high" | "low" | "auto";
 };
 
 export const Picture = (props: PictureProps) => {
   const {
     src,
-    avifSrc,
+    avifSrcSet,
+    webpSrcSet,
     alt,
+    sizes,
     className,
     loading = "lazy",
     decoding = "async",
@@ -25,7 +29,12 @@ export const Picture = (props: PictureProps) => {
 
   return (
     <picture className="contents">
-      {avifSrc && <source type="image/avif" srcSet={avifSrc} />}
+      {avifSrcSet && (
+        <source type="image/avif" srcSet={avifSrcSet} sizes={sizes} />
+      )}
+      {webpSrcSet && (
+        <source type="image/webp" srcSet={webpSrcSet} sizes={sizes} />
+      )}
       <img
         src={src}
         alt={alt}

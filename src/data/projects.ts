@@ -1,18 +1,52 @@
-import thesisUxBriefImage from "../assets/projects/thesisuxbrief.png";
-import thesisUxBriefAvif from "../assets/projects/thesisuxbrief.avif";
-import droppsUxBriefImage from "../assets/projects/droppsuxbrief.png";
-import droppsUxBriefAvif from "../assets/projects/droppsuxbrief.avif";
-import wonderImage from "../assets/projects/wonder.png";
-import wonderAvif from "../assets/projects/wonder.avif";
-import nintendleImage from "../assets/projects/nintendle.png";
-import nintendleAvif from "../assets/projects/nintendle.avif";
-import pokedexImage from "../assets/projects/pokedex.jpg";
-import pokedexAvif from "../assets/projects/pokedex.avif";
-import weathrrImage from "../assets/projects/weathrr.png";
-import weathrrAvif from "../assets/projects/weathrr.avif";
-import nationalParksImage from "../assets/projects/nationalparks.png";
-import nationalParksAvif from "../assets/projects/nationalparks.avif";
-import type { ProjectData } from "../types";
+import type { ProjectData, ResponsiveImage } from "../types";
+
+const projectImageFiles = import.meta.glob<string>(
+  "../assets/projects/*.{avif,webp,png,jpg}",
+  { eager: true, as: "url" },
+);
+
+const projectImageWidths = [400, 720, 800] as const;
+const projectImageSizes =
+  "(min-width: 1280px) 552px, (min-width: 768px) 45vw, calc(100vw - 40px)";
+
+const findProjectImage = (filename: string) => {
+  const entry = Object.entries(projectImageFiles).find(([path]) =>
+    path.endsWith(`/${filename}`),
+  );
+  return entry?.[1];
+};
+
+const requireProjectImage = (filename: string) => {
+  const image = findProjectImage(filename);
+  if (!image) {
+    throw new Error(`Missing project image: ${filename}`);
+  }
+  return image;
+};
+
+const getProjectImage = (name: string): ResponsiveImage => {
+  const src =
+    findProjectImage(`${name}.png`) ?? findProjectImage(`${name}.jpg`);
+  if (!src) {
+    throw new Error(`Missing fallback image for project: ${name}`);
+  }
+  const srcSet = (format: "avif" | "webp") =>
+    projectImageWidths
+      .map(
+        (width) =>
+          `${requireProjectImage(`${name}-${width}.${format}`)} ${width}w`,
+      )
+      .join(", ");
+
+  return {
+    src,
+    avifSrcSet: srcSet("avif"),
+    webpSrcSet: srcSet("webp"),
+    sizes: projectImageSizes,
+    width: 800,
+    height: 600,
+  };
+};
 
 export const projects: ProjectData[] = [
   {
@@ -30,8 +64,7 @@ export const projects: ProjectData[] = [
         variant: "secondary",
       },
     ],
-    imageUrl: thesisUxBriefImage,
-    imageAvifUrl: thesisUxBriefAvif,
+    image: getProjectImage("thesisuxbrief"),
     imageAlt: "Thesis UX brief presentation preview",
     stack: ["React", "Tailwind CSS", "Figma", "Design System", "A/B Tests"],
   },
@@ -50,8 +83,7 @@ export const projects: ProjectData[] = [
         variant: "secondary",
       },
     ],
-    imageUrl: droppsUxBriefImage,
-    imageAvifUrl: droppsUxBriefAvif,
+    image: getProjectImage("droppsuxbrief"),
     imageAlt: "Dropps UX brief presentation preview",
     stack: ["React", "Tailwind CSS", "Figma", "Design System", "A/B Tests"],
   },
@@ -59,8 +91,7 @@ export const projects: ProjectData[] = [
     title: "Wonder Design System",
     description:
       "A colorful, comic-like design system, inspired by Nintendo's hit 2023 video game 'Super Mario Wonder', and tailored to my own personal portfolio and brand. It strives to stand out in a world full of sterile design systems that have basic, modern UI elements with blue accent colors. Wonder injects personality when used, and represents the creativity and personality I embody as a UX Engineer.",
-    imageUrl: wonderImage,
-    imageAvifUrl: wonderAvif,
+    image: getProjectImage("wonder"),
     imageAlt: "Wonder Design System color palette and components",
     urls: [
       {
@@ -85,8 +116,7 @@ export const projects: ProjectData[] = [
         variant: "secondary",
       },
     ],
-    imageUrl: nintendleImage,
-    imageAvifUrl: nintendleAvif,
+    image: getProjectImage("nintendle"),
     imageAlt: "Nintendle game interface",
     stack: [
       "React",
@@ -111,8 +141,7 @@ export const projects: ProjectData[] = [
         variant: "secondary",
       },
     ],
-    imageUrl: weathrrImage,
-    imageAvifUrl: weathrrAvif,
+    image: getProjectImage("weathrr"),
     imageAlt: "Weathrr weather app interface",
     stack: ["React", "TypeScript", "Tailwind CSS", "OpenWeatherMap API"],
   },
@@ -131,8 +160,7 @@ export const projects: ProjectData[] = [
         variant: "secondary",
       },
     ],
-    imageUrl: pokedexImage,
-    imageAvifUrl: pokedexAvif,
+    image: getProjectImage("pokedex"),
     imageAlt: "Pokédex app showing a grid of Pokémon cards",
     stack: ["React", "NES.css", "Tailwind CSS", "PokeAPI"],
   },
@@ -146,8 +174,7 @@ export const projects: ProjectData[] = [
         label: "View",
       },
     ],
-    imageUrl: nationalParksImage,
-    imageAvifUrl: nationalParksAvif,
+    image: getProjectImage("nationalparks"),
     imageAlt: "National Parks app listing U.S. national parks",
     stack: ["Vue", "SCSS", "National Park Service API"],
   },
