@@ -9,19 +9,17 @@ import {
 } from "react";
 import { cx } from "class-variance-authority";
 
-function useElementOnScreen(ref: RefObject<Element>, rootMargin = "0px") {
+function useElementOnScreen(
+  ref: RefObject<Element | null>,
+  rootMargin = "0px",
+) {
   const [isIntersecting, setIsIntersecting] = useState(
     () => typeof IntersectionObserver === "undefined",
   );
 
   useEffect(() => {
     const node = ref.current;
-    if (!node) return;
-
-    if (typeof IntersectionObserver === "undefined") {
-      setIsIntersecting(true);
-      return;
-    }
+    if (!node || typeof IntersectionObserver === "undefined") return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
