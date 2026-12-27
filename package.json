@@ -13,8 +13,6 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
-    "@fontsource-variable/overpass": "^6.0.0",
-    "@fontsource-variable/quicksand": "^6.0.0",
     "@heroicons/react": "^2.2.0",
     "class-variance-authority": "^0.7.1",
     "react": "^19.3.1",
