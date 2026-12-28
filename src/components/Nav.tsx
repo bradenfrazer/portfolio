@@ -15,7 +15,7 @@ const NavItem = ({ href, children, onClick }: NavItemProps) => {
   return (
     <li className="m-0 text-center">
       <a
-        className="block w-full px-4 py-3 font-semibold text-gray-50 transition hover:bg-yellow hover:text-gray-950 focus-visible:bg-yellow focus-visible:text-gray-950 focus-visible:outline-none md:rounded-full md:py-2 md:text-gray-950 md:hover:bg-gray-50/25"
+        className="hover:bg-yellow focus-visible:bg-yellow block w-full px-4 py-3 font-semibold text-gray-50 transition hover:text-gray-950 focus-visible:text-gray-950 focus-visible:outline-none md:rounded-full md:py-2 md:text-gray-950 md:hover:bg-gray-50/25"
         href={href}
         onClick={onClick}
       >
@@ -50,7 +50,7 @@ export const Nav = () => {
     >
       <Container className="flex justify-between">
         <a
-          className="block w-12 rounded-sm hover:animate-flip focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white md:w-16"
+          className="hover:animate-flip block w-12 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white md:w-16"
           href="/"
         >
           <Picture
@@ -65,7 +65,7 @@ export const Nav = () => {
         <div className="flex items-center">
           <button
             type="button"
-            className="-mr-4 block rounded-full bg-gray-950 p-4 text-gray-50 hover:bg-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950 md:hidden"
+            className="-mr-4 block rounded-full bg-gray-950 p-4 text-gray-50 hover:bg-gray-700 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-gray-950 focus-visible:outline-none md:hidden"
             aria-expanded={isNavExpanded}
             aria-controls="primary-navigation"
             aria-label={
@@ -82,10 +82,10 @@ export const Nav = () => {
           <ul
             id="primary-navigation"
             className={cx(
-              "absolute left-0 ml-5 w-[calc(100%-40px)] flex-col divide-y divide-gray-900 overflow-hidden rounded-lg bg-gray-950 text-gray-50 transition-all md:not-sr-only md:visible md:relative md:top-0 md:flex md:flex-row md:gap-6 md:divide-y-0 md:rounded-full md:bg-gray-400 md:text-gray-950 md:opacity-100 lg:gap-12",
+              "absolute left-0 ml-5 w-[calc(100%-40px)] flex-col divide-y divide-gray-900 overflow-hidden rounded-lg bg-gray-950 text-gray-50 transition-all md:visible md:not-sr-only md:relative md:top-0 md:flex md:flex-row md:gap-6 md:divide-y-0 md:rounded-full md:bg-gray-400 md:text-gray-950 md:opacity-100 lg:gap-12",
               isNavExpanded
                 ? "visible top-24 flex opacity-100"
-                : "sr-only invisible top-32 opacity-0",
+                : "invisible sr-only top-32 opacity-0",
             )}
           >
             <NavItem href="#work" onClick={closeMenu}>

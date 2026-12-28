@@ -12,7 +12,7 @@ export const About = () => {
       title="About"
       variant="mid"
       slant
-      className="z-10 -mb-[var(--skew-padding)] mt-[var(--skew-padding)]"
+      className="z-10 mt-[var(--skew-padding)] -mb-[var(--skew-padding)]"
     >
       <div className="md:order-2">
         <Picture

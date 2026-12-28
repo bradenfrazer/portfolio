@@ -19,8 +19,8 @@ const heroImageProps = {
 
 export const Hero = () => {
   return (
-    <Section variant="hybrid" className="z-[1] pb-0 pt-20 md:pb-0 md:pt-32">
-      <div className="w-full pt-5 md:pb-[var(--skew-padding)] md:pt-0">
+    <Section variant="hybrid" className="z-[1] pt-20 pb-0 md:pt-32 md:pb-0">
+      <div className="w-full pt-5 md:pt-0 md:pb-[var(--skew-padding)]">
         <h1 className="mb-4 text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl">
           Hi, I'm{" "}
           <span className="underline decoration-gray-400 decoration-4 underline-offset-8 lg:decoration-8">
@@ -32,7 +32,7 @@ export const Hero = () => {
         <Button href="#work">View My Work</Button>
       </div>
       <div className="flex w-full justify-end">
-        <div className="not-prose relative -mt-32 w-1/2 max-w-xs sm:w-auto md:top-2 md:m-0 md:max-w-lg md:hover:animate-wobble">
+        <div className="not-prose md:hover:animate-wobble relative -mt-32 w-1/2 max-w-xs sm:w-auto md:top-2 md:m-0 md:max-w-lg">
           <Picture
             {...heroImageProps}
             alt="Braden Frazer"
@@ -42,7 +42,7 @@ export const Hero = () => {
             {...heroImageProps}
             alt=""
             aria-hidden="true"
-            className="absolute top-0 z-[-1] ml-3 mt-6 opacity-70 brightness-0"
+            className="absolute top-0 z-[-1] mt-6 ml-3 opacity-70 brightness-0"
           />
           <Picture
             {...heroImageProps}

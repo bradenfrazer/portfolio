@@ -128,6 +128,8 @@ export default {
       typography: ({ theme }) => ({
         DEFAULT: {
           css: {
+            "--tw-prose-headings": "#111827",
+            "--tw-prose-links": "#111827",
             "h1, h2": {
               fontFamily: "'Quicksand Variable', system-ui, sans-serif",
             },

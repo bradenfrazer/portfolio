@@ -21,7 +21,7 @@ export const Project = (props: ProjectProps) => {
           <Picture
             {...project.image}
             alt={project.imageAlt}
-            className="w-full rounded-bl-3xl rounded-tr-3xl border-4 border-gray-950 shadow"
+            className="w-full rounded-tr-3xl rounded-bl-3xl border-4 border-gray-950 shadow"
           />
         </div>
         <div className="flex flex-col items-start">

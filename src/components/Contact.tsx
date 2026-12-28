@@ -49,15 +49,15 @@ export const Contact = () => {
         </p>
         <hr className="border-gray-950" />
         <ul className="list-none p-0 text-gray-950">
-          <li className="flex gap-2 whitespace-nowrap p-0">
+          <li className="flex gap-2 p-0 whitespace-nowrap">
             <MapPinIcon className="w-5" aria-hidden="true" />
             <span className="font-medium">Dallas, TX</span>
           </li>
-          <li className="flex gap-2 whitespace-nowrap p-0">
+          <li className="flex gap-2 p-0 whitespace-nowrap">
             <EnvelopeIcon className="w-5" aria-hidden="true" />
             <a href="mailto:bradenfrazer@gmail.com">bradenfrazer@gmail.com</a>
           </li>
-          <li className="flex gap-2 whitespace-nowrap p-0">
+          <li className="flex gap-2 p-0 whitespace-nowrap">
             <PhoneIcon className="w-5" aria-hidden="true" />
             <a href="tel:2819097514">281-909-7514</a>
           </li>
@@ -125,7 +125,7 @@ export const Contact = () => {
         <p
           role="status"
           aria-live="polite"
-          className="min-h-6 m-0 text-sm font-medium text-gray-950"
+          className="m-0! text-sm font-medium text-gray-950"
         >
           {submitState === "success" &&
             "Thanks! Your message has been sent. I'll get back to you soon."}

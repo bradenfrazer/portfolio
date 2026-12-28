@@ -2,7 +2,7 @@ import type { ProjectData, ResponsiveImage } from "../types";
 
 const projectImageFiles = import.meta.glob<string>(
   "../assets/projects/*.{avif,webp,png,jpg}",
-  { eager: true, as: "url" },
+  { eager: true, query: "?url", import: "default" },
 );
 
 const projectImageWidths = [400, 720, 800] as const;

@@ -10,7 +10,7 @@ function App() {
   return (
     <>
       <a
-        className="sr-only z-50 rounded bg-white px-4 py-2 font-bold text-gray-950 focus:not-sr-only focus:absolute focus:left-4 focus:top-4"
+        className="sr-only z-50 rounded bg-white px-4 py-2 font-bold text-gray-950 focus:not-sr-only focus:absolute focus:top-4 focus:left-4"
         href="#main-content"
       >
         Skip to main content
